@@ -174,7 +174,7 @@ sponsors:
   - name: "IEEE SPS Norway Chapter"
     role: "Co-Sponsor"
     url: "https://signalprocessingsociety.org/"
-    logo: ""
+    logo: "static/img/logos/12.png"
   - name: "IEEE RAS"
     role: "Technical Co-Sponsor"
     url: "https://www.ieee-ras.org"
@@ -186,7 +186,7 @@ sponsors:
   - name: "IEEE CAS"
     role: "Technical Co-Sponsor"
     url: "https://ieee-cas.org"
-    logo: "static/img/logos/5.png"
+    logo: ""
   - name: "IEEE Region 8"
     role: "Co-Sponsor"
     url: "https://ieeer8.org"
@@ -195,10 +195,6 @@ sponsors:
     role: "Technical Co-Sponsor"
     url: "https://tc.computer.org/tcde"
     logo: "static/img/logos/9.png"
-  - name: "AI4I"
-    role: "Technical Co-Sponsor"
-    url: "https://ai4i.it/"
-    logo: "static/img/logos/10.png"
 
 # Drives the "Call for Sponsorship" page (pages/sponsorship.html).
 # `logo:` on each sponsor above is what's shown as the "Current Sponsors" strip there.
