@@ -47,7 +47,7 @@ dates:
       label: "Full Paper Submission"
       note: "Via EasyChair — double-blind, fully anonymized"
       date: "April 16, 2027"
-      iso: "2027-04-23"
+      iso: "2027-04-16"
       status: "upcoming"
     - key: "proposals"
       label: "Special Session / Workshop / Tutorial Proposals"
@@ -476,6 +476,7 @@ steering_committee:
 #     day: "Monday, August 2"
 #     time: "09:00–10:00"
 #     photo: "static/img/people/jane-doe.jpg"   # or a URL; "" for an icon
+#     webpage: "https://example.org/~jdoe"      # optional; links the speaker name
 #     type: "Keynote"                   # or "Industrial Keynote"
 #     confirmed: true                   # false shows a "TBA" badge
 #
@@ -485,37 +486,66 @@ steering_committee:
 keynotes:
   - id: "k1"
     type: "Keynote"
-    name: "Keynote Speaker 1"
-    affiliation: "TBA"
-    title: "TBA"
-    abstract: ""
-    bio: ""
+    name: "Prof. Rolf Drechsler"
+    affiliation: "University of Bremen / DFKI, Germany"
+    title: "Verifying Formal Verification with AI-Driven Lean Proofs: Quis Custodiet Ipsos Custodes?"
+    abstract: >
+      Formal verification has become a cornerstone in the development of reliable and
+      trustworthy computing systems. By providing mathematical guarantees rather than
+      empirical evidence, it promises a level of assurance that conventional testing cannot
+      achieve. However, this raises a fundamental question: Who verifies the verifiers
+      themselves? The guarantees provided by formal verification ultimately depend on the
+      correctness of the underlying mathematical foundations, algorithms, and their
+      implementations. We explore the use of modern proof assistants, particularly Lean, as
+      an independent trust layer for formal verification. Rather than focusing solely on the
+      verification of hardware and software systems, we investigate how the verification
+      techniques themselves can become subject to machine-checked mathematical reasoning. To
+      this end, we demonstrate how fundamental data structures, manipulation algorithms, and
+      their implementations can be formally specified and verified. Beyond functional
+      correctness, this approach enables rigorous validation of complexity guarantees, as
+      required in Polynomial Formal Verification (PFV). We discuss how large language models
+      and agentic AI can autonomously generate mathematical proofs that are independently
+      checked by the Lean kernel, combining rapid exploration with the rigor of
+      machine-checked reasoning. Ultimately, we present a vision in which formal verification
+      is no longer merely a means of establishing trust in computing systems, but becomes
+      itself the subject of systematic formal verification, providing a new level of
+      assurance for both human-designed and AI-generated verification techniques.
+    bio: >
+      Rolf Drechsler is a Full Professor and Head of the Group of Computer Architecture at the
+      University of Bremen, Germany. In 2011, he additionally became the Director of the
+      Cyber-Physical Systems Group at the German Research Center for Artificial Intelligence
+      (DFKI) in Bremen. His research interests include the development and design of data
+      structures and algorithms with a focus on circuit and system design. He is an ACM Fellow
+      and an IEEE Fellow.
     day: "TBA"
     time: ""
-    photo: ""
-    confirmed: false
+    photo: "static/img/people/Rolf_Drechsler.jpg"
+    webpage: "https://rolfdrechsler.de"
+    confirmed: true
   - id: "k2"
     type: "Keynote"
-    name: "Keynote Speaker 2"
-    affiliation: "TBA"
+    name: "Prof. Giovanni De Micheli"
+    affiliation: "EPFL, Switzerland"
     title: "TBA"
     abstract: ""
     bio: ""
     day: "TBA"
     time: ""
-    photo: ""
-    confirmed: false
+    photo: "static/img/people/Giovanni_De_Micheli.jpg"
+    webpage: "https://si2.epfl.ch/~demichel/"
+    confirmed: true
   - id: "k3"
     type: "Keynote"
-    name: "Keynote Speaker 3"
-    affiliation: "TBA"
+    name: "Prof. Marilyn C. Wolf"
+    affiliation: "University of Nebraska–Lincoln, USA"
     title: "TBA"
     abstract: ""
     bio: ""
     day: "TBA"
     time: ""
-    photo: ""
-    confirmed: false
+    photo: "static/img/people/Marilyn_Wolf.jpg"
+    webpage: "https://mwolf.unl.edu/"
+    confirmed: true
   - id: "ik1"
     type: "Industrial Keynote"
     name: "Industrial Keynote Speaker 1"
@@ -735,7 +765,7 @@ program:
       label: "Wednesday, August 4, 2027"
 
 cfp:
-  submission_deadline: "April 23, 2027"
+  submission_deadline: "April 16, 2027"
   proposal_deadline: "March 19, 2027"
   # No CFP PDF published yet for 2027 — the download link is hidden automatically
   # while this is empty (see templates/cfp.html).

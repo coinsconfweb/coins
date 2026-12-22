@@ -43,7 +43,7 @@
     {% endif %}
     <div class="keynote-meta">
       {% if k.type %}<div class="keynote-type">{{ k.type }}</div>{% endif %}
-      <div class="name">{{ k.name }}{% if not k.confirmed %} <span class="tba-badge">TBA</span>{% endif %}</div>
+      <div class="name">{% if k.webpage %}<a href="{{ k.webpage }}" target="_blank" rel="noopener" style="color:inherit">{{ k.name }}</a>{% else %}{{ k.name }}{% endif %}{% if not k.confirmed %} <span class="tba-badge">TBA</span>{% endif %}</div>
       {% if k.affiliation and k.affiliation != 'TBA' %}<div class="affil">{{ k.affiliation }}</div>{% endif %}
       {% if k.day and k.day != 'TBA' %}<div class="slot">{{ k.day }}{% if k.time %} · {{ k.time }}{% endif %}</div>{% endif %}
     </div>
