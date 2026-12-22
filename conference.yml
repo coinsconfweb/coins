@@ -318,6 +318,11 @@ committee:
         initials: "MF"
         photo: "static/img/people/Mina_Farmanbar.jpg"
         email: "mina.farmanbar@uis.no"
+      - name: "Mahdieh Khanmohammadi"
+        affiliation: "University of Stavanger, Norway"
+        initials: "MK"
+        photo: "static/img/people/Mahdieh_Khanmohammadi.jpg"
+        email: "mahdieh.khanmohammadi@uis.no"
   - role: "Diversity & Inclusion Chairs"
     members:
       - name: "Kjersti Engan"
