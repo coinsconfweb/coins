@@ -24,13 +24,7 @@
       {% endfor %}
     </div>
     {% endif %}
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
-      <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.75rem">
-        <div style="font-size:2.5rem;margin-bottom:0.75rem">🎓</div>
-        <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:0.75rem">Student Travel Grants</h3>
-        <p style="font-size:0.88rem;color:var(--gray-dark);line-height:1.7">{{ conf.meta.acronym }} Executive Committee offers registration grants for highly skilled students with an accepted paper. Grants are awarded on a competitive basis. Applications from students in the <strong>Middle East</strong> and <strong>Asia</strong> are especially encouraged.</p>
-        <div style="margin-top:1.25rem"><a href="mailto:{{ conf.meta.contact_email }}" class="btn btn-primary btn-sm">Apply: {{ conf.meta.contact_email }}</a></div>
-      </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem">
       <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.75rem">
         <div style="font-size:2.5rem;margin-bottom:0.75rem">🌍</div>
         <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:0.75rem">RAS CARES</h3>
@@ -40,7 +34,7 @@
       <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.75rem">
         <div style="font-size:2.5rem;margin-bottom:0.75rem">🤝</div>
         <h3 style="font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:0.75rem">Diversity, Equity &amp; Inclusion</h3>
-        <p style="font-size:0.88rem;color:var(--gray-dark);line-height:1.7">{{ conf.meta.short_name }} welcomes participants from all backgrounds, career stages, geographies, and institutions. Special consideration is given to underrepresented communities in STEM through grant programs, outreach talks, and mentoring sessions.</p>
+        <p style="font-size:0.88rem;color:var(--gray-dark);line-height:1.7">{{ conf.meta.short_name }} welcomes participants from all backgrounds, career stages, geographies, and institutions. Special consideration is given to underrepresented communities in STEM through outreach talks and mentoring sessions.</p>
       </div>
       <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.75rem">
         <div style="font-size:2.5rem;margin-bottom:0.75rem">🚀</div>

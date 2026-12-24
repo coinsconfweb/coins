@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import chair_list %}
 {% set depth = "../" %}
 {% block title %}Call for Proposals{% endblock %}
 
@@ -16,8 +17,7 @@
 
     <div class="info-box warning">
       <strong>📅 Proposal Deadline: {{ conf.cfp.proposal_deadline }}</strong>
-      <p>All proposals are submitted via <a href="{{ conf.meta.easychair_url }}" target="_blank">EasyChair</a> — select the matching proposal track (Workshop / Tutorial / Special Session / Panel) when submitting. Questions? Contact the Program Chairs:
-        {% for pc in conf.cfp.program_chairs %}<strong>{{ pc.name }}</strong> ({{ pc.affiliation }}){% if pc.email %} — <a href="mailto:{{ pc.email }}">{{ pc.email }}</a>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+      <p>All proposals are submitted via <a href="{{ conf.meta.easychair_url }}" target="_blank">EasyChair</a> — select the matching proposal track (Workshop / Tutorial / Special Session / Panel) when submitting. Questions? Contact the chairs listed under each proposal type below.
       </p>
     </div>
 
@@ -39,6 +39,7 @@
           <li>✦ Proposed format and duration</li>
           <li>✦ Preliminary list of invited speakers</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--gray-dark);line-height:1.7;margin-top:1rem">Contact the Program Chairs: {{ chair_list("Program Chairs") }}</p>
       </div>
       <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.75rem">
         <div style="font-size:2rem;margin-bottom:0.75rem">🎓</div>
@@ -52,6 +53,7 @@
           <li>✦ Outline of content and schedule</li>
           <li>✦ Required materials or prerequisites</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--gray-dark);line-height:1.7;margin-top:1rem">Contact the Tutorial Chairs: {{ chair_list("Tutorial Chair") }}</p>
       </div>
       <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.75rem">
         <div style="font-size:2rem;margin-bottom:0.75rem">⚡</div>
@@ -65,6 +67,7 @@
           <li>✦ Draft call for papers</li>
           <li>✦ List of tentative invited papers</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--gray-dark);line-height:1.7;margin-top:1rem">Contact the Special Session Chairs: {{ chair_list("Special Session Chair") }}</p>
       </div>
       <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.75rem">
         <div style="font-size:2rem;margin-bottom:0.75rem">🎤</div>
@@ -78,13 +81,13 @@
           <li>✦ Format and duration (60–90 min)</li>
           <li>✦ Why this topic matters now</li>
         </ul>
+        <p style="font-size:0.85rem;color:var(--gray-dark);line-height:1.7;margin-top:1rem">Contact the Program Chairs: {{ chair_list("Program Chairs") }}</p>
       </div>
     </div>
 
     <div class="info-box" style="margin-top:2.5rem">
       <strong>📧 How to Submit</strong>
-      <p>Submit your proposal as a PDF via <a href="{{ conf.meta.easychair_url }}" target="_blank">EasyChair</a>, selecting the track that matches your proposal type (Workshop / Tutorial / Special Session / Panel). For questions, contact the Program Chairs:
-        {% for pc in conf.cfp.program_chairs %}{{ pc.name }}{% if pc.email %} — <a href="mailto:{{ pc.email }}">{{ pc.email }}</a>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}.
+      <p>Submit your proposal as a PDF via <a href="{{ conf.meta.easychair_url }}" target="_blank">EasyChair</a>, selecting the track that matches your proposal type (Workshop / Tutorial / Special Session / Panel). For questions, contact the chairs listed under the matching proposal type above.
       </p>
       <div style="margin-top:1rem">
         <a href="{{ conf.meta.easychair_url }}" class="btn btn-primary btn-sm" target="_blank">Submit via EasyChair →</a>

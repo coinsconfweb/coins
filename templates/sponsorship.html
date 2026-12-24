@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import asset_url %}
+{% from "partials/macros.html" import asset_url, chair_list %}
 {% set depth = "../" %}
 {% block title %}Call for Sponsorship{% endblock %}
 
@@ -27,9 +27,9 @@
 
     <h2 style="font-family:'Fraunces',serif;font-size:1.6rem;margin-top:3rem;margin-bottom:0.5rem">Sponsorship Tiers</h2>
     <p style="color:var(--gray-dark);margin-bottom:1.5rem;font-size:0.9rem">
-      Package pricing and full benefit details:
+      For full benefit details or a custom package,
       {% if conf.sponsorship.prospectus_url %}see the <a href="{{ asset_url(conf.sponsorship.prospectus_url, depth) }}" target="_blank">sponsorship prospectus</a>, or{% endif %}
-      contact <a href="mailto:{{ conf.sponsorship.contact_email }}">{{ conf.sponsorship.contact_email }}</a>.
+      contact {{ conf.sponsorship.contact_name }}{% if conf.sponsorship.contact_email %} (<a href="mailto:{{ conf.sponsorship.contact_email }}">{{ conf.sponsorship.contact_email }}</a>){% endif %} or the Industrial Chairs: {{ chair_list("Industrial Chairs") }}.
       {% if conf.sponsorship.deadline and conf.sponsorship.deadline != 'TBA' %}Commitment deadline: <strong style="color:var(--accent)">{{ conf.sponsorship.deadline }}</strong>.{% endif %}
     </p>
 
@@ -43,7 +43,9 @@
           <li>{{ b }}</li>
           {% endfor %}
         </ul>
+        {% if conf.sponsorship.contact_email %}
         <a href="mailto:{{ conf.sponsorship.contact_email }}?subject=Sponsorship%20Inquiry%20—%20{{ tier.name }}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Inquire →</a>
+        {% endif %}
       </div>
       {% endfor %}
     </div>
@@ -69,7 +71,7 @@
 
     <div class="info-box" style="margin-top:2.5rem">
       <strong>📧 Get in Touch</strong>
-      <p>Questions about sponsorship packages, custom arrangements, or in-kind support? Contact us at <a href="mailto:{{ conf.sponsorship.contact_email }}">{{ conf.sponsorship.contact_email }}</a>.</p>
+      <p>Questions about sponsorship packages, custom arrangements, or in-kind support? Contact {{ conf.sponsorship.contact_name }}{% if conf.sponsorship.contact_email %} (<a href="mailto:{{ conf.sponsorship.contact_email }}">{{ conf.sponsorship.contact_email }}</a>){% endif %} or the Industrial Chairs: {{ chair_list("Industrial Chairs") }}.</p>
     </div>
 
   </div>

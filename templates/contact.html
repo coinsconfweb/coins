@@ -2,6 +2,12 @@
 {% set depth = "../" %}
 {% block title %}Contact{% endblock %}
 {% block content %}
+{% macro contact_people(role, query="") %}
+{% for c in chairs(role) %}
+              <div style="font-size:0.88rem">{{ c.name }}{% if c.email %} — <a href="mailto:{{ c.email }}{{ query }}" style="color:var(--blue-bright)">{{ c.email }}</a>{% endif %}</div>
+              <div style="font-size:0.78rem;color:var(--gray-dark)">{{ c.affiliation }}</div>
+{% endfor %}
+{% endmacro %}
 <div class="page-hero">
   <div class="page-hero-inner">
     <div class="breadcrumb"><a href="{{ depth }}index.html">Home</a><span class="breadcrumb-sep">›</span> Contact</div>
@@ -19,18 +25,14 @@
             <span style="font-size:1.5rem;flex-shrink:0">📧</span>
             <div>
               <div style="font-weight:600;font-size:0.92rem;margin-bottom:0.25rem">General Inquiries</div>
-              <a href="mailto:{{ conf.meta.contact_email }}" style="color:var(--blue-bright);font-size:0.9rem">{{ conf.meta.contact_email }}</a>
-              <div style="font-size:0.8rem;color:var(--gray-dark);margin-top:0.25rem">General Co-Chairs: {{ conf.committee[0].members | map(attribute='name') | join(', ') }}</div>
+              {{ contact_people("General Chairs") }}
             </div>
           </div>
           <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start">
             <span style="font-size:1.5rem;flex-shrink:0">📋</span>
             <div>
               <div style="font-weight:600;font-size:0.92rem;margin-bottom:0.25rem">Technical Program</div>
-              {% for pc in conf.cfp.program_chairs %}
-              <div style="font-size:0.88rem">{{ pc.name }}{% if pc.email %} — <a href="mailto:{{ pc.email }}" style="color:var(--blue-bright)">{{ pc.email }}</a>{% endif %}</div>
-              <div style="font-size:0.78rem;color:var(--gray-dark)">{{ pc.affiliation }}</div>
-              {% endfor %}
+              {{ contact_people("Program Chairs") }}
             </div>
           </div>
           <div style="border:1px solid var(--gray-light);border-radius:4px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start">
@@ -45,7 +47,7 @@
             <span style="font-size:1.5rem;flex-shrink:0">✈️</span>
             <div>
               <div style="font-weight:600;font-size:0.92rem;margin-bottom:0.25rem">VISA Invitation Letters</div>
-              <a href="mailto:{{ conf.meta.contact_email }}?subject=VISA%20Invitation%20Letter%20Request" style="color:var(--blue-bright);font-size:0.9rem">{{ conf.meta.contact_email }}</a>
+              {{ contact_people("Local Chair", "?subject=VISA%20Invitation%20Letter%20Request") }}
               <div style="font-size:0.8rem;color:var(--gray-dark);margin-top:0.25rem">Include passport details and registration confirmation</div>
             </div>
           </div>
@@ -53,10 +55,7 @@
             <span style="font-size:1.5rem;flex-shrink:0">🎓</span>
             <div>
               <div style="font-weight:600;font-size:0.92rem;margin-bottom:0.25rem">PhD Forum</div>
-              <a href="mailto:{{ conf.phd_forum.contact }}" style="color:var(--blue-bright);font-size:0.9rem">{{ conf.phd_forum.contact }}</a>
-              {% if conf.phd_forum.chairs %}
-              <div style="font-size:0.8rem;color:var(--gray-dark);margin-top:0.25rem">PhD Forum Chair: {{ conf.phd_forum.chairs[0].name }}</div>
-              {% endif %}
+              {{ contact_people("PhD Forum Chair") }}
             </div>
           </div>
         </div>

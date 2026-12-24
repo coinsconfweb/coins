@@ -91,9 +91,9 @@ coins-website/
 | Keynote speakers | `keynotes[]` |
 | Tutorials | `tutorials[]` |
 | Competitions | `competitions[]` |
-| PhD Forum chairs | `phd_forum.chairs[]` |
-| Committee members | `committee[]` |
-| Steering Committee (shown on every edition; per-year affiliations via `earlier_affiliations`) | `steering_committee[]` |
+| Committee members (also the contacts shown on the call, contact and VISA pages) | `committee[]` |
+| Sponsorship contact | `sponsorship.contact_name`, `sponsorship.contact_email` |
+| Steering and Advisory Committee (shown on every edition; per-year affiliations via `earlier_affiliations`) | `steering_committee[]` |
 | Panelists (Program page) | `panelists[]` |
 | Track topics | `cfp.clusters[].tracks[]` |
 | Registration rates | `registration.rates[]` |
@@ -101,7 +101,7 @@ coins-website/
 | Sponsors (+ logos) | `sponsors[]` |
 | Sponsorship tiers & benefits | `sponsorship.tiers[]` |
 | Conference logo (nav + footer) | `meta.logo` |
-| EasyChair link, contact email, domain | `meta.easychair_url`, `meta.contact_email`, `meta.domain` |
+| EasyChair link, domain | `meta.easychair_url`, `meta.domain` |
 | Homepage numbers ("12 Technical Tracks"…) | `stats[]` |
 | Panels, social events, workshops | `panels[]`, `social_events[]`, `workshops[]` |
 | Special sessions | `cfp.special_sessions[]` |
@@ -272,7 +272,6 @@ Everything about the *content* lives in this repository. These accounts and serv
 
 - [ ] **GitHub** — admin/write access to the `coinsconfweb` organization and the `coins` repository.
 - [ ] **Domain `coinsconf.com`** — access to the domain registrar account (renewal and the DNS records listed under *Custom Domain*).
-- [ ] **Contact mailbox** `coins@coinsconf.com` (`meta.contact_email`) — who receives it and how to access/forward it.
 - [ ] **EasyChair** — create the new year's conference instance and update `meta.easychair_url`.
 - [ ] **IEEE / conference management** — registration platform, IEEE conference record, and any payment/registration links used in `registration`.
 

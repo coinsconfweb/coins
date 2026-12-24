@@ -42,11 +42,7 @@
       {% endfor %}
     </div>
 
-    <div style="margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
-      <div class="info-box success">
-        <strong>🎓 Student Travel Grants</strong>
-        <p>Highly skilled students with an accepted paper may apply for registration grants. Competition-based. Contact: <a href="mailto:{{ conf.meta.contact_email }}">{{ conf.meta.contact_email }}</a></p>
-      </div>
+    <div style="margin-top:2rem">
       <div class="info-box warning">
         <strong>📄 Extra Page Charges</strong>
         <p>Camera-ready papers may include up to {{ conf.cfp.max_extra_pages }} extra pages beyond {{ conf.cfp.max_pages }} at <strong>${{ conf.registration.extra_page_fee }} per page</strong>.</p>

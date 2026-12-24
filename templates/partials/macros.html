@@ -67,3 +67,8 @@
 {%- set ni = keynotes | selectattr('type', 'equalto', 'Industrial Keynote') | list | length -%}
 {{ n }} keynote{{ 's' if n != 1 }}{% if ni %} and {{ ni }} industrial keynote{{ 's' if ni != 1 }}{% endif %}
 {%- endmacro %}
+
+{# Inline "Name (email), Name (email)" list for a committee[] role; "TBA" while the position is open. #}
+{% macro chair_list(role) -%}
+{% for c in chairs(role) %}<strong>{{ c.name.split(' — ')[0] }}</strong>{% if c.email %} (<a href="mailto:{{ c.email }}">{{ c.email }}</a>){% endif %}{% if not loop.last %}, {% endif %}{% else %}TBA{% endfor %}
+{%- endmacro %}

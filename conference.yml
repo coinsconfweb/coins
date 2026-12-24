@@ -14,7 +14,6 @@ meta:
   # NOTE: EasyChair conference instance for 2027 may not exist yet — create it
   # at easychair.org and confirm this URL resolves before launching the CFP.
   easychair_url: "https://easychair.org/conferences?conf=ieeecoins2027"
-  contact_email: "coins@coinsconf.com"
   # Conference logo shown in the nav bar and footer — a URL or a path under
   # static/img/ (e.g. "static/img/coins-logo.png"). Leave "" to keep the
   # default "IEEE <acronym> <edition>" text badge.
@@ -201,10 +200,13 @@ sponsors:
 sponsorship:
   intro: >
     IEEE COINS partners with a limited number of organizations each year to help support
-    the conference program, student travel grants, and outreach initiatives. Sponsors gain
+    the conference program and outreach initiatives. Sponsors gain
     direct visibility with an international audience of researchers, engineers, and industry
     leaders working across the omni-layer AI stack — from silicon to cloud.
-  contact_email: "coins@coinsconf.com"
+  # Sponsorship contact shown on the page. While contact_email is "", the page shows
+  # the name only and hides the "Inquire" buttons.
+  contact_name: "Farshad Firouzi"
+  contact_email: "farshad.firouzi@jhu.edu"
   # Optional link to a downloadable sponsorship prospectus PDF (same pattern as cfp.cfp_pdf_url).
   prospectus_url: ""
   deadline: "TBA"
@@ -212,33 +214,35 @@ sponsorship:
     - "Direct visibility with 100+ participants from 40+ countries, spanning academia and industry."
     - "Logo placement on the conference website, printed program, and on-site signage."
     - "Opportunities to host recruiting tables, product demos, and industry talks."
-    - "Support student travel grants and outreach programs that grow the community."
+    - "Support outreach programs that grow the community."
   tiers:
     - name: "Platinum"
-      price: "TBA"
+      price: "$10,000"
       featured: true
       benefits:
-        - "Premier logo placement on website, program, and signage"
+        - "Limited to 2 sponsors"
+        - "Top logo placement on website, program, and signage"
         - "Exhibit booth in a prime location"
-        - "Complimentary full conference registrations (up to 4)"
+        - "20-minute industry talk"
+        - "3 full conference registrations (attendee only; cannot cover an accepted paper)"
         - "Recognition during opening and closing ceremonies"
-        - "Dedicated industry talk or workshop slot"
     - name: "Gold"
-      price: "TBA"
+      price: "$6,000"
       featured: false
       benefits:
         - "Logo placement on website and program"
         - "Exhibit booth"
-        - "Complimentary full conference registrations (up to 2)"
+        - "2 full conference registrations (attendee only; cannot cover an accepted paper)"
         - "Recognition during the opening ceremony"
     - name: "Silver"
-      price: "TBA"
+      price: "$3,000"
       featured: false
       benefits:
         - "Logo placement on website and program"
-        - "Complimentary full conference registration (1)"
+        - "Shared exhibit table"
+        - "1 full conference registration (attendee only; cannot cover an accepted paper)"
     - name: "Bronze"
-      price: "TBA"
+      price: "$1,000"
       featured: false
       benefits:
         - "Logo placement on website"
@@ -254,6 +258,8 @@ stats:
   - number: "40+"
     label: "Countries"
 
+# The call, contact and VISA pages look up chairs by the exact `role` text below
+# (chairs() in build.py), so renaming a role means updating the templates too.
 committee:
   - role: "General Chairs"
     members:
@@ -425,14 +431,14 @@ committee:
         photo: "static/img/people/Matteo_Iervasi.jpg"
         email: "matteo.iervasi@uis.no"
 
-# Steering Committee (Board) — shared across all editions. Rendered on the
+# Steering and Advisory Committee (Board) — shared across all editions. Rendered on the
 # current committee page and on every archive page. `affiliation` is the
 # current one; `earlier_affiliations` overrides it for editions up to and
 # including `until` (see sc_affiliation() in build.py).
 steering_committee:
   - name: "Krishnendu Chakrabarty"
     affiliation: "Arizona State University"
-    note: "Co-Founder & Steering Committee Co-Chair"
+    note: "Co-Founder & Steering and Advisory Committee Co-Chair"
     photo: "static/img/people/Krishnendu_Chakrabarty.png"
   - name: "Farshad Firouzi"
     affiliation: "Johns Hopkins University"
@@ -440,7 +446,7 @@ steering_committee:
     earlier_affiliations:
       - until: 2025
         affiliation: "Duke University | Arizona State University"
-    note: "Co-Founder & Steering Committee Co-Chair"
+    note: "Co-Founder & Steering and Advisory Committee Co-Chair"
   - name: "Jan M. Rabaey"
     affiliation: "UC Berkeley"
     photo: "static/img/people/Jan_M._Rabaey.jpg"
@@ -700,8 +706,7 @@ phd_forum:
   submission_deadline: "TBA"
   notification: "TBA"
   format: "Poster session with 1-slide, 1-minute oral introduction per student."
-  contact: "coins@coinsconf.com"
-  chairs: []
+  # Chairs/contact come from the "PhD Forum Chair" role in committee[].
 
 workshops:
   - id: "w1"
@@ -780,10 +785,6 @@ cfp:
   extra_page_fee: 150
   max_extra_pages: 2
   review_type: "Double-blind"
-  program_chairs:
-    - name: "Federica Zonzini"
-      affiliation: "University of Bologna, Italy"
-      email: "federica.zonzini@unibo.it"
   clusters:
     - id: "c1"
       number: "Cluster 1"
@@ -1033,7 +1034,7 @@ registration:
         - "Conference access (3 days)"
         - "Proceedings (IEEE Xplore)"
         - "Welcome reception & coffee breaks"
-        - "PhD Forum & student grant eligibility"
+        - "PhD Forum eligibility"
     - type: "Listener / Attendee Only"
       category: "listener"
       price: TBD

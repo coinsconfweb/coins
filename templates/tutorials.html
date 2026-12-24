@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import person_avatar %}
+{% from "partials/macros.html" import person_avatar, chair_list %}
 {% set depth = "../" %}
 {% block title %}Tutorials{% endblock %}
 
@@ -41,6 +41,7 @@
       <p style="font-size:0.9rem;color:var(--gray-dark);line-height:1.7">
         Are you an expert in a topic relevant to {{ conf.meta.acronym }}? We welcome tutorial proposals for half-day or full-day sessions. See the full submission guidelines on the
         <a href="proposals.html">Call for Proposals</a> page, then submit your proposal via EasyChair.
+        Questions? Contact the Tutorial Chairs: {{ chair_list("Tutorial Chair") }}.
       </p>
       <div style="margin-top:1rem">
         <a href="{{ conf.meta.easychair_url }}" class="btn btn-primary btn-sm" target="_blank">Submit via EasyChair →</a>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import chair_list %}
 {% set depth = "../" %}
 {% block title %}Call for Papers{% endblock %}
 
@@ -89,6 +90,11 @@
       <p>The complete Call for Papers PDF: <a href="{{ conf.cfp.cfp_pdf_url }}" target="_blank">CFP-IEEECOINS{{ conf.meta.edition }}.pdf</a></p>
     </div>
     {% endif %}
+
+    <div class="info-box" style="margin-top:2rem">
+      <strong>📧 Contact</strong>
+      <p>Program Chairs: {{ chair_list("Program Chairs") }}.<br>Special Session Chairs: {{ chair_list("Special Session Chair") }}.</p>
+    </div>
 
     <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
       <a href="{{ conf.meta.easychair_url }}" class="btn btn-primary" target="_blank">Submit Paper via EasyChair →</a>

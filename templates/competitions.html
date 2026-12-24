@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import chair_list %}
 {% set depth = "../" %}
 {% block title %}Competitions{% endblock %}
 
@@ -18,7 +19,7 @@
     {% if not confirmed %}
     <div class="info-box warning">
       <strong>⏳ Competition Details — To Be Announced</strong>
-      <p>Competition details, rules, and registration: TBA. To propose a competition track, submit via <a href="{{ conf.meta.easychair_url }}" target="_blank">EasyChair</a> — questions can be sent to <a href="mailto:{{ conf.meta.contact_email }}">{{ conf.meta.contact_email }}</a>.</p>
+      <p>Competition details, rules, and registration: TBA. To propose a competition track, submit via <a href="{{ conf.meta.easychair_url }}" target="_blank">EasyChair</a> — {% if chairs("Competition Chair") %}questions can be sent to the Competition Chair: {{ chair_list("Competition Chair") }}.{% else %}the Competition Chair is to be announced; until then, contact the General Chairs: {{ chair_list("General Chairs") }}.{% endif %}</p>
     </div>
     {% endif %}
 

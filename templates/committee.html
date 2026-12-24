@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import person_avatar %}
+{% from "partials/macros.html" import person_avatar, chair_list %}
 {% set depth = "../" %}
 {% block title %}Conference Committee{% endblock %}
 
@@ -34,7 +34,7 @@
 
       {% if conf.steering_committee %}
       <div class="committee-role">
-        <div class="role-title">Steering Committee</div>
+        <div class="role-title">Steering and Advisory Committee</div>
         <div class="people-grid">
           {% for person in conf.steering_committee %}
           <div class="person-card">
@@ -51,7 +51,7 @@
 
       <div class="info-box" style="margin-top:2rem;background:rgba(14,165,160,0.1);border-color:var(--teal)">
         <strong style="color:var(--teal)">Full Committee</strong>
-        <p style="color:var(--gray)">This listing reflects key committee roles. The full committee, including all track chairs and program committee members, is published in the proceedings. Contact: <a href="mailto:{{ conf.meta.contact_email }}" style="color:var(--accent)">{{ conf.meta.contact_email }}</a></p>
+        <p style="color:var(--gray)">This listing reflects key committee roles. The full committee, including all track chairs and program committee members, is published in the proceedings. Contact the General Chairs: {{ chair_list("General Chairs") }}.</p>
       </div>
     </div>
   </div>

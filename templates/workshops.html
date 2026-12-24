@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import chair_list %}
 {% set depth = "../" %}
 {% block title %}Workshops{% endblock %}
 
@@ -39,6 +40,7 @@
       <p style="font-size:0.9rem;color:var(--gray-dark);line-height:1.7">
         Interested in organizing a workshop at {{ conf.meta.short_name }}? We welcome proposals for half-day and full-day workshops on topics complementary to the main conference tracks.
         Consult the <a href="proposals.html">Call for Proposals</a> page, then submit your proposal via EasyChair.
+        Questions? Contact the Program Chairs: {{ chair_list("Program Chairs") }}.
       </p>
       <div style="margin-top:1rem">
         <a href="{{ conf.meta.easychair_url }}" class="btn btn-primary btn-sm" target="_blank">Submit via EasyChair →</a>

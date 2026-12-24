@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import chair_list %}
 {% set depth = "../" %}
 {% block title %}VISA Information{% endblock %}
 {% block content %}
@@ -13,12 +14,12 @@
   <div class="section-inner">
     <div class="info-box warning">
       <strong>⚠️ Apply Early</strong>
-      <p>VISA processing times vary by country. We strongly recommend applying at least 6–8 weeks before travel. Conference organizers can provide an official invitation letter.</p>
+      <p>VISA processing times vary by country. We strongly recommend applying at least 6–8 weeks before travel. The Local Chairs can provide an official invitation letter.</p>
     </div>
     <h2 style="font-family:'Fraunces',serif;font-size:1.4rem;margin-top:2rem;margin-bottom:1rem">Do I Need a VISA?</h2>
     <p style="color:var(--gray-dark);max-width:720px;line-height:1.8">{{ conf.venue.country }} is a member of the {{ conf.visa.regime_name }}. {{ conf.visa.eligibility_note | trim }} Check your country's requirements at the <a href="{{ conf.visa.national_portal.url }}" target="_blank">{{ conf.visa.national_portal.name }}</a>.</p>
     <h2 style="font-family:'Fraunces',serif;font-size:1.4rem;margin-top:2.5rem;margin-bottom:1rem">Invitation Letter</h2>
-    <p style="color:var(--gray-dark);max-width:720px;line-height:1.8">Registered authors and attendees requiring an official invitation letter should contact <a href="mailto:{{ conf.meta.contact_email }}">{{ conf.meta.contact_email }}</a> after completing registration. Please include: full name (as on passport), passport number and expiry, institution/affiliation, country of residence, paper title (if applicable), and proof of registration.</p>
+    <p style="color:var(--gray-dark);max-width:720px;line-height:1.8">Registered authors and attendees requiring an official invitation letter should contact the Local Chairs, {{ chair_list("Local Chair") }}, after completing registration. Please include: full name (as on passport), passport number and expiry, institution/affiliation, country of residence, paper title (if applicable), and proof of registration.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem">
       <a href="{{ conf.visa.national_portal.url }}" target="_blank" style="text-decoration:none">
         <div style="border:1px solid var(--gray-light);padding:1.25rem;border-radius:4px;transition:border-color 0.2s" onmouseover="this.style.borderColor='var(--blue-bright)'" onmouseout="this.style.borderColor='var(--gray-light)'">

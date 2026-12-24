@@ -53,6 +53,16 @@ def get_deadline(key):
 
 env.globals["deadline"] = get_deadline
 
+def get_chairs(role):
+    """Confirmed members of a committee[] role ("Position Open" slots are
+    skipped), so contact details on the call pages follow the committee list."""
+    for group in conf.get("committee", []):
+        if group["role"] == role:
+            return [m for m in group["members"] if not m["name"].startswith("Position Open")]
+    raise SystemExit(f"committee[] has no role named {role!r} (used by a page template)")
+
+env.globals["chairs"] = get_chairs
+
 TITLES = {"prof.", "prof", "dr.", "dr", "mr.", "mr", "ms.", "ms", "mrs.", "mrs"}
 
 def name_initials(name):
